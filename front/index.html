@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘岗位可视化分析系统</title>
+    
+    <!-- 引入第三方库 -->
+    <link rel="stylesheet" href="lib/mapbox-gl.css">
+    <script src="lib/echarts.min.js"></script>
+    <script src="lib/echarts-gl.min.js"></script>
+    <script src="lib/echarts-wordcloud.min.js"></script>
+    <script src="lib/mapbox-gl.js"></script>
+    <script src="lib/axios.min.js"></script>
+    
+    <!-- 引入自定义样式和脚本 -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+     <!-- 头部导航 -->
+     <header class="header">
+         <div class="logo">
+             <div class="logo-icon">📊</div>
+             <span>招聘岗位可视化分析系统</span>
+         </div>
+         <nav id="nav" class="nav">
+             <!-- 导航菜单将通过JavaScript动态创建 -->
+         </nav>
+     </header>
+     
+     <!-- 主要内容区域 -->
+     <div id="main-content" class="main-content">
+        <!-- 控制面板 -->
+        <div id="control-panel" class="control-panel">
+        </div>
+        
+        <!-- 数据看板视图 -->
+        <div id="dashboard-view" class="content-view" style="display: block;">
+            <div class="visualization-container">
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">🏙️</div>岗位地域分布</div>
+                    <div id="city-distribution" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">🏢</div>行业分布</div>
+                    <div id="industry-distribution" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">💰</div>薪资分布</div>
+                    <div id="salary-distribution" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">📊</div>经验要求分布</div>
+                    <div id="experience-distribution" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 薪资分析视图 -->
+        <div id="salary-view" class="content-view" style="display: none;">
+            <div class="visualization-container">
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">📈</div>经验与薪资关系</div>
+                    <div id="salary-by-experience" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">🎓</div>学历与薪资关系</div>
+                    <div id="salary-by-education" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">🔄</div>岗位类型</div>
+                    <div id="job-type-trend" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title"><div class="chart-icon">📊</div>公司规模分布</div>
+                    <div id="company-size-distribution" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 岗位画像视图 -->
+        <div id="profile-view" class="content-view" style="display: none;">
+            <div class="job-profile-container">
+                <div class="chart-title"><div class="chart-icon">👤</div>岗位画像分析</div>
+                <div id="job-profile-content" class="profile-content">
+                    <!-- 岗位画像内容将通过JavaScript动态创建 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 地图视图 -->
+        <div id="map-view" class="content-view" style="display: none;">
+            <div class="map-container">
+                <div class="chart-title"><div class="chart-icon">🗺️</div>岗位地域分布地图</div>
+                <div id="map"></div>
+            </div>
+        </div>
+        
+        <!-- AI智能推荐视图 -->
+        <div id="ai-view" class="content-view" style="display: none;">
+            <div class="ai-recommendation">
+                <div class="chart-title"><div class="chart-icon">🤖</div>智能推荐与分析</div>
+                
+                <div class="ai-content">
+                    <!-- 岗位推荐部分 -->
+                    <div class="ai-section">
+                        <div class="section-header">
+                            <h3>最佳岗位推荐</h3>
+                            <button id="refresh-recommendations" class="refresh-btn">🔄 刷新推荐</button>
+                        </div>
+                        <div id="job-recommendations" class="job-recommendations">
+                            <!-- 岗位推荐内容将通过JavaScript动态创建 -->
+                        </div>
+                    </div>
+                    
+                    <!-- AI对话部分 -->
+                    <div class="ai-section">
+                        <div class="section-header">
+                            <h3>AI对话助手</h3>
+                        </div>
+                        <div id="ai-chat" class="ai-chat">
+                            <div id="chat-messages" class="chat-messages"></div>
+                            <div class="chat-input-area">
+                                <input type="text" id="chat-input" placeholder="请输入您的问题..." class="chat-input">
+                                <button id="send-message" class="send-btn">发送</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/data-loader.js"></script>
+      <script src="js/visualization.js"></script>
+      <script src="js/map.js"></script>
+      <script src="js/app.js"></script>
+</body>
+</html>

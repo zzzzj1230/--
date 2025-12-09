@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset='utf-8' />
+		<title>创建热力图图层</title>
+		<meta name='viewport' content='initial-scale=1,maximum-scale=1,user-scalable=no' />
+		<script src="lib/echarts.min.js"></script>
+		<script src="lib/echarts-gl.min.js"></script>
+		<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js'></script>
+		<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css' rel='stylesheet' />
+		<script src="lib/d3.min.js"></script>
+		<style>
+			#map {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				width: 100%;
+			}
+		</style>
+	</head>
+	<body>
+		<div id='map'></div>
+		<script>
+			mapboxgl.accessToken = 'pk.eyJ1IjoiZXdmZXJ5bWciLCJhIjoiY21nMGx2eGK1MDduczJsczZnaHR6bjhwdiJ9.KzmFRM8FyR1sTwcdevgdjw';
+			d3.json("./json/test2.json", data => {
+				var values = []
+				data.forEach(d => {
+					values.push([d['lon'], d['lat'], d['PM25']])
+				})
+				var chart = echarts.init(document.getElementById('map'));
+				var option = {
+					mapbox: {
+						center: [108.55, 36.27],
+						zoom: 3,
+						pitch: 30,
+					},
+					visualMap: {
+						min: 0,
+						max: 20,
+						color: ['rgb(255,0,255)', 'rgb(238,130,238)', 'rgb(221,160,221)'],
+					},
+					series: [
+						{
+						type: 'scatter3D',
+						coordinateSystem: 'mapbox',
+						symbolSize: 10,
+						data: values
+					},
+					]
+				}
+				chart.setOption(option);
+			})
+		</script>
+
+	</body>
+</html>
